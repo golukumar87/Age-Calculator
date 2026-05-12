@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced 3D Age Calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 3D Background Particles -->
+    <div class="particles-container" id="particles"></div>
+    
+    <!-- Floating Elements -->
+    <div class="floating-elements">
+        <div class="floating-el el1"><i class="fas fa-calendar-alt"></i></div>
+        <div class="floating-el el2"><i class="fas fa-birthday-cake"></i></div>
+        <div class="floating-el el3"><i class="fas fa-clock"></i></div>
+        <div class="floating-el el4"><i class="fas fa-heart"></i></div>
+        <div class="floating-el el5"><i class="fas fa-star"></i></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container-3d" id="mainContainer">
+        <div class="calculator-card">
+            <!-- Header with 3D Effect -->
+            <div class="header">
+                <div class="logo-3d">
+                    <div class="logo-base">
+                        <div class="logo-main">
+                            <i class="fas fa-birthday-cake"></i>
+                        </div>
+                        <div class="logo-ring"></div>
+                        <div class="logo-glow"></div>
+                    </div>
+                </div>
+                <h1 class="title-3d">3D Age Calculator</h1>
+                <p class="subtitle">Calculate your exact age with precision timing</p>
+                <div class="time-display">
+                    <div class="time-card">
+                        <i class="fas fa-clock"></i>
+                        <div class="time-info">
+                            <div class="time-label">Current Time</div>
+                            <div class="time-value" id="currentDateTime">Loading...</div>
+                        </div>
+                    </div>
+                    <div class="time-card">
+                        <i class="fas fa-calculator"></i>
+                        <div class="time-info">
+                            <div class="time-label">Calculating For</div>
+                            <div class="time-value" id="calculationBaseTime">Now</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Grid -->
+            <div class="main-content">
+                <!-- Left Column - Inputs -->
+                <div class="input-section-3d">
+                    <div class="section-title">
+                        <i class="fas fa-calendar-plus"></i>
+                        <h3>Enter Your Details</h3>
+                    </div>
+                    
+                    <!-- Birth Date Input -->
+                    <div class="input-group-3d">
+                        <label for="birthday">
+                            <i class="fas fa-baby"></i> Date of Birth
+                        </label>
+                        <div class="input-wrapper">
+                            <input type="datetime-local" id="birthday" class="input-3d">
+                            <div class="input-note">Include time for precise calculation</div>
+                        </div>
+                    </div>
+
+                    <!-- Calculation Time Input -->
+                    <div class="input-group-3d">
+                        <label for="calculationTime">
+                            <i class="fas fa-history"></i> Calculate Age At
+                        </label>
+                        <div class="input-wrapper">
+                            <input type="datetime-local" id="calculationTime" class="input-3d">
+                            <button class="time-now-btn" onclick="setToCurrentTime()">
+                                <i class="fas fa-bolt"></i> Now
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Presets -->
+                    <div class="presets-section">
+                        <div class="presets-title">Quick Presets</div>
+                        <div class="presets-grid">
+                            <button class="preset-btn" onclick="setDate('1990-01-01T12:00')">
+                                <i class="fas fa-music"></i>
+                                <span>90's Kid</span>
+                            </button>
+                            <button class="preset-btn" onclick="setDate('2000-01-01T12:00')">
+                                <i class="fas fa-mobile-alt"></i>
+                                <span>Gen Z</span>
+                            </button>
+                            <button class="preset-btn" onclick="setDate('2010-01-01T12:00')">
+                                <i class="fas fa-gamepad"></i>
+                                <span>Gen Alpha</span>
+                            </button>
+                            <button class="preset-btn" onclick="setDate('1980-06-15T12:00')">
+                                <i class="fas fa-tv"></i>
+                                <span>Gen X</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Calculate Button -->
+                    <button id="calculateBtn" class="calculate-btn-3d">
+                        <div class="btn-content">
+                            <i class="fas fa-rocket"></i>
+                            <span>Calculate Age</span>
+                        </div>
+                        <div class="btn-glow"></div>
+                    </button>
+
+                    <!-- Generation Info Card -->
+                    <div class="generation-card-3d">
+                        <div class="gen-header">
+                            <i class="fas fa-users"></i>
+                            <h4>Your Generation</h4>
+                            <div class="gen-badge" id="genBadge">--</div>
+                        </div>
+                        <div class="gen-content">
+                            <div class="gen-icon" id="genIcon">
+                                <i class="fas fa-question"></i>
+                            </div>
+                            <div class="gen-info">
+                                <div class="gen-name" id="genName">Unknown</div>
+                                <div class="gen-years" id="genYears">-- to --</div>
+                            </div>
+                        </div>
+                        <div class="gen-fact" id="genFact">
+                            Enter your birth date to discover your generation
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column - Results -->
+                <div class="results-section-3d">
+                    <!-- 3D Age Cube -->
+                    <div class="age-cube-container">
+                        <div class="cube-wrapper">
+                            <div class="age-cube" id="ageCube">
+                                <!-- Cube Faces -->
+                                <div class="cube-face front">
+                                    <div class="cube-content">
+                                        <div class="cube-value" id="ageValue">--</div>
+                                        <div class="cube-label">YEARS</div>
+                                    </div>
+                                </div>
+                                <div class="cube-face back">
+                                    <div class="cube-content">
+                                        <div class="cube-value" id="totalDays">--</div>
+                                        <div class="cube-label">TOTAL DAYS</div>
+                                    </div>
+                                </div>
+                                <div class="cube-face right">
+                                    <div class="cube-content">
+                                        <div class="cube-value" id="monthsValue">--</div>
+                                        <div class="cube-label">MONTHS</div>
+                                    </div>
+                                </div>
+                                <div class="cube-face left">
+                                    <div class="cube-content">
+                                        <div class="cube-value" id="weeksValue">--</div>
+                                        <div class="cube-label">WEEKS</div>
+                                    </div>
+                                </div>
+                                <div class="cube-face top">
+                                    <div class="cube-content">
+                                        <div class="cube-value" id="daysValue">--</div>
+                                        <div class="cube-label">DAYS</div>
+                                    </div>
+                                </div>
+                                <div class="cube-face bottom">
+                                    <div class="cube-content">
+                                        <div class="cube-value" id="hoursValue">--</div>
+                                        <div class="cube-label">HOURS</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Cube Controls -->
+                        <div class="cube-controls">
+                            <button class="cube-btn" onclick="rotateCube('left')">
+                                <i class="fas fa-undo"></i>
+                            </button>
+                            <button class="cube-btn" onclick="toggleCubeRotation()">
+                                <i class="fas fa-play" id="rotateIcon"></i>
+                            </button>
+                            <button class="cube-btn" onclick="rotateCube('right')">
+                                <i class="fas fa-redo"></i>
+                            </button>
+                            <button class="cube-btn" onclick="resetCube()">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card-3d">
+                            <div class="stat-icon">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-label">Heartbeats</div>
+                                <div class="stat-value" id="heartbeats">--</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card-3d">
+                            <div class="stat-icon">
+                                <i class="fas fa-moon"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-label">Sleep Time</div>
+                                <div class="stat-value" id="sleepTime">--</div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card-3d">
+                            <div class="stat-icon">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-label">Meals Eaten</div>
+                                <div class="stat-value" id="meals">--</div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card-3d">
+                            <div class="stat-icon">
+                                <i class="fas fa-wind"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-label">Breaths Taken</div>
+                                <div class="stat-value" id="breaths">--</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Next Birthday Card -->
+                    <div class="birthday-card">
+                        <div class="birthday-header">
+                            <i class="fas fa-birthday-cake"></i>
+                            <h4>Next Birthday</h4>
+                        </div>
+                        <div class="birthday-content">
+                            <div class="next-date" id="nextBirthday">--</div>
+                            <div class="countdown" id="countdown">
+                                <i class="fas fa-hourglass-half"></i>
+                                <span>-- days remaining</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shayari Section -->
+            <div class="shayari-section-3d">
+                <div class="shayari-header">
+                    <div class="shayari-title">
+                        <i class="fas fa-feather-alt"></i>
+                        <h3>Generation Wisdom</h3>
+                    </div>
+                    <div class="shayari-controls">
+                        <button class="shayari-btn" onclick="newShayari()">
+                            <i class="fas fa-random"></i> New Shayari
+                        </button>
+                    </div>
+                </div>
+                <div class="shayari-content" id="shayariContent">
+                    <div class="shayari-text" id="shayariText">
+                        Every age has its story, every generation its glory. 
+                        Your journey through time is uniquely yours to define.
+                    </div>
+                    <div class="shayari-author" id="shayariAuthor">— Age Calculator</div>
+                </div>
+            </div>
+
+            <!-- Life Timeline -->
+            <div class="timeline-section-3d">
+                <div class="timeline-header">
+                    <i class="fas fa-timeline"></i>
+                    <h3>Your Life Journey</h3>
+                </div>
+                <div class="timeline-container">
+                    <div class="timeline-track">
+                        <div class="timeline-progress" id="timelineProgress"></div>
+                        <div class="timeline-marker" id="timelineMarker"></div>
+                    </div>
+                    <div class="timeline-milestones">
+                        <div class="milestone" data-age="0">
+                            <div class="milestone-dot"></div>
+                            <div class="milestone-label">Birth</div>
+                        </div>
+                        <div class="milestone" data-age="13">
+                            <div class="milestone-dot"></div>
+                            <div class="milestone-label">Teen</div>
+                        </div>
+                        <div class="milestone" data-age="20">
+                            <div class="milestone-dot"></div>
+                            <div class="milestone-label">Adult</div>
+                        </div>
+                        <div class="milestone" data-age="40">
+                            <div class="milestone-dot"></div>
+                            <div class="milestone-label">Mid-Life</div>
+                        </div>
+                        <div class="milestone" data-age="60">
+                            <div class="milestone-dot"></div>
+                            <div class="milestone-label">Wisdom</div>
+                        </div>
+                        <div class="milestone" data-age="85">
+                            <div class="milestone-dot"></div>
+                            <div class="milestone-label">Legacy</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-stats">
+                    <div class="timeline-stat">
+                        <span>Life Progress:</span>
+                        <span class="stat-value" id="lifeProgress">0%</span>
+                    </div>
+                    <div class="timeline-stat">
+                        <span>Current Phase:</span>
+                        <span class="stat-value" id="lifePhase">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer-3d">
+                <div class="footer-left">
+                    <div class="precision-indicator">
+                        <i class="fas fa-crosshairs"></i>
+                        <span>Precision: <strong id="precisionLevel">Real-time</strong></span>
+                    </div>
+                </div>
+                <div class="footer-right">
+                    <button class="action-btn" onclick="shareResults()">
+                        <i class="fas fa-share-alt"></i>
+                        <span>Share</span>
+                    </button>
+                    <button class="action-btn" onclick="toggleTheme()">
+                        <i class="fas fa-palette"></i>
+                        <span>Theme</span>
+                    </button>
+                    <button class="action-btn" onclick="resetCalculator()">
+                        <i class="fas fa-redo"></i>
+                        <span>Reset</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
